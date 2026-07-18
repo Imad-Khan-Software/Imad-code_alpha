@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player — CodeAlpha Task 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <p class="page-label">CodeAlpha — Task 4 &nbsp;·&nbsp; Music Player</p>
+
+  <div class="player">
+
+    <!-- MAIN CARD -->
+    <div class="player-card">
+      <!-- Art -->
+      <div class="art-wrap">
+        <div class="art-ring" id="art-ring"></div>
+        <img class="art" id="art" src="https://picsum.photos/seed/music/200/200" alt="Album art" />
+      </div>
+
+      <!-- Visualizer -->
+      <div class="visualizer" id="visualizer"></div>
+
+      <!-- Song Info -->
+      <p class="song-title" id="song-title">Select a Track</p>
+      <p class="song-artist" id="song-artist">—</p>
+
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <input class="progress-bar" id="progress" type="range" min="0" max="100" value="0" step=".1"
+          aria-label="Seek" />
+        <div class="time-row">
+          <span id="time-current">0:00</span>
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="ctrl-btn" id="btn-shuffle" title="Shuffle" aria-label="Shuffle">🔀</button>
+        <button class="ctrl-btn" id="btn-prev" title="Previous" aria-label="Previous">⏮</button>
+        <button class="ctrl-btn play-btn" id="btn-play" title="Play/Pause" aria-label="Play">▶</button>
+        <button class="ctrl-btn" id="btn-next" title="Next" aria-label="Next">⏭</button>
+        <button class="ctrl-btn" id="btn-repeat" title="Repeat" aria-label="Repeat">🔁</button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-row">
+        <span class="vol-icon" id="vol-icon">🔊</span>
+        <input class="volume-slider" id="volume" type="range" min="0" max="1" step=".01" value=".8"
+          aria-label="Volume" />
+      </div>
+    </div>
+
+    <!-- PLAYLIST -->
+    <div class="playlist-card">
+      <div class="playlist-header">Playlist · <span id="pl-count">0</span> tracks</div>
+      <div id="playlist"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

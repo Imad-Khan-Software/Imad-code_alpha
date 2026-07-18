@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #1a1a2e;
+    --calc-bg: #16213e;
+    --display: #0f3460;
+    --btn-num: #1a1a40;
+    --btn-op: #e94560;
+    --btn-op2: #533483;
+    --btn-eq: #e94560;
+    --btn-clr: #533483;
+    --text: #edf2f4;
+    --muted: rgba(255, 255, 255, .4);
+    --border: rgba(255, 255, 255, .06);
+    --shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    --radius: 20px;
+    --transition: .12s ease;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(83, 52, 131, .35) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(233, 69, 96, .2) 0%, transparent 60%);
+}
+
+.label {
+    font-size: .62rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+}
+
+/* ── CALCULATOR SHELL ── */
+.calc {
+    background: var(--calc-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 340px;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ── DISPLAY ── */
+.display {
+    background: var(--display);
+    padding: 1.5rem 1.75rem;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: .4rem;
+}
+
+.display-expr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    color: var(--muted);
+    font-weight: 300;
+    min-height: 1.2em;
+    word-break: break-all;
+    text-align: right;
+}
+
+.display-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.6rem;
+    font-weight: 400;
+    color: var(--text);
+    word-break: break-all;
+    text-align: right;
+    line-height: 1;
+    transition: font-size .1s ease;
+}
+
+.display-value.small {
+    font-size: 1.8rem;
+}
+
+.display-value.xsmall {
+    font-size: 1.3rem;
+}
+
+/* ── KEYPAD ── */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+}
+
+.btn {
+    background: var(--btn-num);
+    border: none;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.15rem;
+    font-weight: 400;
+    padding: 1.15rem;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active {
+    transform: scale(.94);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, .08);
+    opacity: 0;
+    transition: opacity .1s;
+}
+
+.btn:hover::after {
+    opacity: 1;
+}
+
+.btn.op {
+    background: var(--btn-op2);
+    font-size: 1.2rem;
+}
+
+.btn.eq {
+    background: var(--btn-eq);
+    font-weight: 500;
+}
+
+.btn.clear {
+    background: var(--btn-clr);
+    font-size: .85rem;
+    letter-spacing: .05em;
+}
+
+.btn.zero {
+    grid-column: span 2;
+}
+
+.btn.sign {
+    font-size: .9rem;
+}
+
+.btn.pct {
+    font-size: 1rem;
+}
+
+/* key pressed flash */
+.btn.flash::after {
+    opacity: 1;
+}
+
+/* ── KEYBOARD HINT ── */
+.hint {
+    text-align: center;
+    padding: 1rem;
+    font-size: .62rem;
+    color: var(--muted);
+    letter-spacing: .08em;
+    background: var(--calc-bg);
+}
+
+/* ── ERROR ── */
+.display-value.error {
+    color: #f87171;
+    font-size: 1.4rem;
+}
